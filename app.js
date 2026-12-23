@@ -77,3 +77,4 @@ for(const [k,[title,stat]] of Object.entries(tasks)){
 window.addEventListener('hashchange',route);route()
 fetch('./media/frames.json').then(r=>r.json()).then(data=>{samples=data;route()}).catch(()=>text('description','未能加载轨迹，请通过站点链接访问。'))
 
+if(location.port==="8898") document.querySelectorAll("a[href='./sim/']").forEach(a=>a.href="https://bit-guan.github.io/tienkung-playground/sim/")
