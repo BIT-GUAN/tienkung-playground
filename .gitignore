@@ -12,3 +12,4 @@
 *.pth
 node_modules/
 __pycache__/
+!/sim/robot.xml
