@@ -1,0 +1,14 @@
+.*
+!.gitignore
+!.nojekyll
+*.log
+*.env
+*.npz
+*.xml
+*.py
+*.ps1
+*.zip
+*.pt
+*.pth
+node_modules/
+__pycache__/
