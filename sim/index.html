@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>天工 3.0 · 双手搬箱 | MuJoCo Lab</title>
-<link rel="stylesheet" href="lab.css"><script type="module" src="lab.js"></script></head>
+<link rel="stylesheet" href="lab.css?v=hd2"><script type="module" src="lab.js?v=hd2"></script></head>
 <body><header><a href="../"><b>◈</b> TIENKUNG <span>Playground</span></a><a href="../#move">仿真回放 ↗</a></header>
 <main><div class="row"><div><small>MUJOCO 4.0.1　/　WEBASSEMBLY</small><h1>双手搬箱实验室</h1></div>
-<div class="tools"><button id="reset" disabled>新回合</button><button id="save" disabled>导出 JSON ↓</button><button id="abort" disabled>终止</button></div></div>
+<div class="tools"><select id="quality" aria-label="显示画质" disabled><option value="hd" selected>高清 · 原始模型</option><option value="lite">性能 · 高清双手</option></select><button id="reset" disabled>新回合</button><button id="save" disabled>导出 JSON ↓</button><button id="abort" disabled>终止</button></div></div>
 <div class="layout"><section>
 <div class="scene"><canvas aria-label="天工 3.0 与双 O6 灵巧手动力学视图"></canvas>
 <strong id="status">载入动力学模型…</strong><span id="clock">0.00 s</span>
-<div class="cams"><button data-cam="0">自由</button><button data-cam="1">双手</button><button data-cam="2">侧面</button><button data-cam="3">俯视</button><button data-cam="4">全身</button></div>
+<div class="cams"><button data-cam="0">自由</button><button data-cam="1">双手</button><button data-cam="2">侧面</button><button data-cam="3">俯视</button><button data-cam="4">全身</button><button data-cam="5">左手</button><button data-cam="6">右手</button></div>
 <span id="gpu">加载网格中…</span></div>
-<div id="msg" role="status">首次下载约 30 MB，全部计算在本标签页内完成。</div>
+<div id="msg" role="status">首次下载约 61 MB，全部计算在本标签页内完成。</div>
 <div class="stats" id="stats"></div>
 <article><div class="row"><h3>腕部六维力觉</h3><span>传感器坐标系 · N / N·m</span></div>
 <table><thead><tr><th></th><th>Fx</th><th>Fy</th><th>Fz</th><th>τx</th><th>τy</th><th>τz</th></tr></thead><tbody id="ft"></tbody></table></article>
@@ -31,5 +31,6 @@
 <article class="agent"><div class="row"><h2>Skydive 自主尝试</h2><button id="copy">复制任务</button></div>
 <textarea readonly id="task" aria-label="Skydive 任务">请在独立浏览器标签打开 https://bit-guan.github.io/tienkung-playground/sim/ ，仅通过可见控件开展最多 3 回合或 15 分钟的搬箱探索。等待静置结束，先点连续尝试，每段暂停后观察实际位移、双侧力与桌面反力。根据观测调整夹距、小步拉向桌边，尝试翻腕和插指。双手远端托底各超过 1 N 后锁定锚点，再小步上移并保持 1 秒。检查间隙、漂移、反力和持续托底时长。触发保护立即结束本回合。每回合导出 JSON 并报告结果，下一回合只改一个策略因素。不得拼接回合、绕过保护、写入仿真状态或访问其他服务。属于使用真值的仿真探索，禁止启动训练或真机。</textarea></article>
 <footer>固定骨盆 · 2.2 kg 自由箱 · 0.2 ms 步长 · 含仿真真值 · 数据仅保留在本页内存，刷新前请导出。<br>
-改编自 Open-X-Humanoid 天工 3.0 和 LinkerHand O6，已转换模型、装配双手并简化显示网格。<a href="https://github.com/BIT-GUAN/tienkung-playground/blob/main/sim/NOTICE.md">来源与许可 ↗</a></footer>
+改编自 Open-X-Humanoid 天工 3.0 和 LinkerHand O6，已转换模型、装配双手，高清保留原始网格，性能档仅简化部分机身网格。<a href="https://github.com/BIT-GUAN/tienkung-playground/blob/main/sim/NOTICE.md">来源与许可 ↗</a></footer>
 </main></body></html>
+

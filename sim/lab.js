@@ -1,4 +1,4 @@
-import {view} from './view.js'
+import {view} from './view.js?v=hd2'
 const $=id=>document.getElementById(id),post=a=>worker.postMessage(a)
 const phases={settle:'自然静置',approach:'双手接近',grip:'侧夹',pull:'拉箱',move:'移腕',rotate:'翻腕',finger:'调指',hold:'保持'}
 let frame,draw,loading=false
@@ -52,3 +52,4 @@ worker.onmessage=({data:s})=>{
  }
  $('save').disabled=$('reset').disabled=s.busy;$('abort').disabled=!s.busy
 }
+
