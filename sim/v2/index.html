@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天工 3.0 · 双手搬箱 | MuJoCo Lab</title>
+<link rel="stylesheet" href="../lab.css?v=hd2"><script type="module" src="lab.js?v=2"></script><link rel="stylesheet" href="v2.css"></head>
+<body><header><a href="../../"><b>◈</b> TIENKUNG <span>Playground</span></a><a href="../">V1 原版 ↗</a></header>
+<main><div class="row"><div><small>MUJOCO 4.0.1　/　WEBASSEMBLY</small><h1>SkyDive · 搬箱任务实验室 V2</h1></div>
+<div class="tools"><select id="quality" aria-label="显示画质" disabled><option value="hd">高清 · 原始模型</option><option value="lite" selected>性能 · 高清双手</option></select><button id="reset" disabled>新回合</button><button id="save" disabled>准备 JSON ↓</button><a id="download" hidden href="#" download>下载 JSON ↓</a><button id="abort" disabled>终止</button></div></div>
+<div class="scenarioPanel"><div class="row"><div><small>BENCHMARK / 场景选择</small><h2 id="sceneName">载入任务</h2></div><select id="scenario" aria-label="实验场景"></select></div><div id="scenarioCards"></div><p id="sceneDesc"></p><div class="gate" id="gate">等待物理状态</div></div>
+<div class="layout"><section>
+<div class="scene"><canvas aria-label="天工 3.0 与双 O6 灵巧手动力学视图"></canvas>
+<strong id="status">载入动力学模型…</strong><span id="clock">0.00 s</span>
+<div class="cams"><button data-cam="0">自由</button><button data-cam="1">双手</button><button data-cam="2">侧面</button><button data-cam="3">俯视</button><button data-cam="4">全身</button><button data-cam="5">左手</button><button data-cam="6">右手</button></div>
+<span id="gpu">加载网格中…</span></div>
+<div id="msg" role="status">浏览器本地运行 · 独立 Worker，无服务器计算。</div>
+<div class="stats" id="stats"></div>
+<article><div class="row"><h3>腕部六维力觉</h3><span>传感器坐标系 · N / N·m</span></div>
+<table><thead><tr><th></th><th>Fx</th><th>Fy</th><th>Fz</th><th>τx</th><th>τy</th><th>τz</th></tr></thead><tbody id="ft"></tbody></table></article><article id="touchCard"><div class="row"><h3>十指接触反馈</h3><span>虚拟远端接触法向力 · N，不是真实 O6 税元</span></div><div id="digits"></div></article>
+</section><aside><article>
+<small>01　/　接近与侧夹</small><h2>侧夹与移箱</h2>
+<button class="primary" data-op="demo">▶　连续尝试接近、侧夹和拉箱</button>
+<div class="tools"><button data-op="approach">接近</button><button data-op="grip">侧夹</button><button data-op="pull">拉腕</button></div>
+<div class="tools"><label>夹紧目标 <select id="gripN"><option>8</option><option selected>14</option><option>18</option><option>21</option><option>24</option></select> N</label><label>拉动 <select id="pullMM"><option>20</option><option>50</option><option selected>80</option></select> mm</label></div><p>每段动作结束自动暂停。按钮标注目标值，实测结果见左侧。首次接近仅限静置结束后。</p>
+<hr><small>02　/　精细控制</small><h2>翻腕与托底</h2>
+<div class="tools"><select id="side" aria-label="选择手"><option value="both">双手同步</option><option value="l">仅左手</option><option value="r">仅右手</option></select><select id="size" aria-label="步长"><option value="1">1 mm / 1°</option><option selected value="3">3 mm / 3°</option><option value="6">6 mm / 6°</option></select></div>
+<div id="axes"></div>
+<div class="row"><h3>拖动手臂目标</h3><select id="plane"><option value="xz">前后 / 高低</option><option value="xy">前后 / 左右</option></select></div>
+<div id="dragPad" role="application" aria-label="拖动双腕目标，释放后物理微调"><span>拖动 ≤ 20 mm，释放执行</span><i id="dragDot"></i></div>
+<div class="tools"><select id="armAxis" aria-label="手臂关节"><option>肩俯仰</option><option>肩横滚</option><option>肩偏航</option><option>肘俯仰</option><option>肘偏航</option><option>腕俯仰</option><option>腕横滚</option></select><button data-j="-1">关节 −</button><button data-j="1">关节 ＋</button></div><p id="armAngle"></p>
+<div class="tools"><select id="digit" aria-label="手指"><option>拇指偏转</option><option>拇指弯曲</option><option>食指</option><option>中指</option><option>无名指</option><option>小指</option></select><button data-f="-1">指 −</button><button data-f="1">指 ＋</button></div>
+<p id="angle"></p><div class="tools"><button data-flex="0">全指张开</button><button data-flex=".32">柔和弯曲</button></div>
+<hr><small>03　/　离桌检查</small>
+<div class="tools"><button data-op="lock">锁定抬升锚点</button><button data-op="hold">保持 1 s</button></div>
+<p id="gateText"></p><p>没有自动成功状态。每步真实求解，保护触发即失败。</p>
+</article></aside></div>
+<article class="agent"><div class="row"><h2>Skydive 自主尝试</h2><button id="copy">复制任务</button></div>
+<textarea readonly id="task" aria-label="Skydive 任务">Loading the selected SkyDive V2 task...</textarea></article>
+<footer>固定骨盆 · 场景化自由箱 · 0.2 ms 步长 · 含仿真真值 · 数据仅保留在本页内存，刷新前请导出。<br>
+改编自 Open-X-Humanoid 天工 3.0 和 LinkerHand O6，已转换模型、装配双手，高清保留原始网格，性能档仅简化部分机身网格。<a href="https://github.com/BIT-GUAN/tienkung-playground/blob/main/sim/NOTICE.md">来源与许可 ↗</a></footer>
+</main></body></html>
