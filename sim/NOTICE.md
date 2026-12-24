@@ -7,4 +7,3 @@
 - [Google DeepMind / MuJoCo](https://github.com/google-deepmind/mujoco/tree/main/wasm) · @mujoco/mujoco 4.0.1 单线程 JS 与 WASM · [Apache 2.0](MUJOCO-LICENSE.txt)
 
 robot.xml 和 model.json 定义装配与控制参数。physics.gz 解压后按 model.json 的 files 表中名称、字节偏移、长度切分。hands2.gz 为共享双手，hd2.gz 和 lite2.gz 为两档机身与环境。按同名 JSON 中的偏移读取 float32 坐标、归一化 int8 法线与 uint32 三角索引，仅用于显示。
-

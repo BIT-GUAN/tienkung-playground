@@ -52,4 +52,3 @@ worker.onmessage=({data:s})=>{
  }
  $('save').disabled=$('reset').disabled=s.busy;$('abort').disabled=!s.busy
 }
-

@@ -17,5 +17,3 @@
 ## 来源
 
 机器人模型来自 [TienKung URDF](https://github.com/Open-X-Humanoid/TienKung_URDF) 和 [LinkerHand O6](https://github.com/linker-bot/linkerhand-urdf)。交互思路参考 [RoboPanda](https://github.com/vegetabledogzy/robo-panda) 与 [Skydive-Humanoid](https://github.com/ShengqianChen/Skydive-Humanoid)。本站独立实现，模型和运行时的修改及许可见 [NOTICE](sim/NOTICE.md)。
-
-
